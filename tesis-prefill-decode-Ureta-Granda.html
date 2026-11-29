@@ -119,6 +119,12 @@
   @keyframes esqCrece{ from{ transform:scaleX(0); } to{ transform:none; } }
   @keyframes esqSale{ from{ opacity:0; } to{ opacity:1; } }
 
+  /* Portada: texto a la izquierda, esquema prefill/decode a la derecha */
+  .x-portada{ display:grid; gap:36px; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:center; }
+  @media (max-width:900px){ .x-portada{ grid-template-columns:1fr; } }
+  .x-subtit{ margin-top:14px; font-size:clamp(18px,2.4vw,24px); line-height:1.25; color:#F3EFF8; }
+  .x-fases .fa-flecha{ transform-box:fill-box; transform-origin:center top; }
+
   /* Mandos */
   .tip{ position:fixed; }
   .m-barra{ position:fixed; left:0; right:0; top:0; height:2px; z-index:30; background:rgba(46,35,64,.6); }
@@ -155,19 +161,88 @@
 <header class="gut pt-16 pb-10 sm:pt-24">
   <div class="wrap">
     <p class="tag text-dec mb-5">Universidad Indoamérica · ITI-TFG-B26-0017</p>
-    <h1 class="font-dis font-bold leading-[1.05] tracking-tight text-[clamp(32px,6.2vw,64px)] max-w-4xl">
-      Una tarjeta gráfica,<br><span class="text-pre">dos trabajos distintos</span>
-    </h1>
-    <p class="mt-6 text-mut text-[clamp(15px,2.1vw,19px)] leading-relaxed max-w-3xl">
-      Medí cuánto tarda un modelo de lenguaje en <span class="text-pre font-semibold">procesar una pregunta</span>
-      y en <span class="text-dec font-semibold">generar su respuesta</span>, en una NVIDIA A100 del clúster de CEDIA.
-    </p>
-    <!-- TODO(título): confirmar que esta línea coincide literalmente con el título del documento de tesis.
-         Se tomó del subtítulo de la versión anterior de esta presentación. -->
-    <p class="mt-4 text-tenue text-sm leading-relaxed max-w-3xl">
-      Trabajo de fin de grado · <span class="text-mut">Modelado experimental de las fases prefill y decode de Qwen3 sobre una NVIDIA A100-SXM4-40GB</span>
-    </p>
-    <p class="mt-2 text-tenue text-sm">José Andrés Ureta Granda · Tutor: Ing. Andrés Xavier Rubio Proaño</p>
+    <div class="x-portada">
+      <div>
+        <!-- Titular: título del trabajo tal como figura en la portada de main.pdf (main.tex, \UTITema).
+             Es texto estático: ninguna animación lo sustituye ni lo altera. -->
+        <h1 class="font-dis font-bold leading-tight tracking-tight text-[clamp(24px,3.6vw,38px)]">
+          Modelado experimental de las fases prefill y decode de <span style="white-space:nowrap">Qwen3-8B</span> y <span style="white-space:nowrap">Qwen3-14B</span> en NVIDIA A100 mediante vLLM
+        </h1>
+        <p class="x-subtit font-dis font-bold">
+          Una tarjeta gráfica, <span class="text-pre">dos trabajos distintos</span>
+        </p>
+        <p class="mt-3 text-mut text-[clamp(15px,2.1vw,19px)] leading-relaxed">
+          Medí cuánto tarda un modelo de lenguaje en <span class="text-pre font-semibold">procesar una pregunta</span>
+          y en <span class="text-dec font-semibold">generar su respuesta</span>, en una NVIDIA A100 del clúster de CEDIA.
+        </p>
+        <p class="mt-4 text-tenue text-sm leading-relaxed">
+          Trabajo de Integración Curricular previo a la obtención del título de Ingeniero en Tecnologías de la Información
+        </p>
+        <p class="mt-2 text-tenue text-sm">José Andrés Ureta Granda · Tutor: Ing. Andrés Xavier Rubio Proaño</p>
+      </div>
+
+      <!-- Diagrama sin cifras: el prefill lee los pesos UNA vez para toda la pregunta;
+           el decode los relee PARA CADA token (ocho cuadros, ocho flechas).
+           Sin JS o con movimiento reducido se ve el estado final. La lámina 2 usa las mismas piezas. -->
+      <svg class="x-esq x-fases" id="esq-portada" viewBox="0 0 540 318" role="img"
+           aria-label="Esquema: un bloque de pesos del modelo arriba. Una sola flecha llega a la fila de la pregunta, cuyos ocho tokens se iluminan a la vez. Hacia la fila de la respuesta sale una flecha nueva por cada uno de sus ocho tokens.">
+        <defs>
+          <marker id="pt-pre" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C4AEF2"/></marker>
+          <marker id="pt-dec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#F97316"/></marker>
+        </defs>
+        <rect x="12" y="6" width="516" height="46" rx="6" fill="#1F1630" stroke="#6F6283" stroke-width="1.2"/>
+        <text x="270" y="34" text-anchor="middle" fill="#F3EFF8" font-family="'JetBrains Mono',monospace" font-size="13" letter-spacing="2">PESOS DEL MODELO</text>
+
+        <!-- PREFILL: una flecha, ocho tokens a la vez -->
+        <g class="fa-flecha" data-t="0.45">
+          <line x1="122" y1="54" x2="122" y2="100" stroke="#C4AEF2" stroke-width="2.4" marker-end="url(#pt-pre)"/>
+          <path d="M12 112 V106 H232 V112" fill="none" stroke="#C4AEF2" stroke-width="1.5"/>
+        </g>
+        <g>
+          <rect x="12"  y="118" width="24" height="24" rx="3.2" fill="#1F1630"/><rect x="40"  y="118" width="24" height="24" rx="3.2" fill="#1F1630"/>
+          <rect x="68"  y="118" width="24" height="24" rx="3.2" fill="#1F1630"/><rect x="96"  y="118" width="24" height="24" rx="3.2" fill="#1F1630"/>
+          <rect x="124" y="118" width="24" height="24" rx="3.2" fill="#1F1630"/><rect x="152" y="118" width="24" height="24" rx="3.2" fill="#1F1630"/>
+          <rect x="180" y="118" width="24" height="24" rx="3.2" fill="#1F1630"/><rect x="208" y="118" width="24" height="24" rx="3.2" fill="#1F1630"/>
+        </g>
+        <g class="fa-pre" data-t="0.75" fill="#C4AEF2">
+          <rect x="12"  y="118" width="24" height="24" rx="3.2"/><rect x="40"  y="118" width="24" height="24" rx="3.2"/>
+          <rect x="68"  y="118" width="24" height="24" rx="3.2"/><rect x="96"  y="118" width="24" height="24" rx="3.2"/>
+          <rect x="124" y="118" width="24" height="24" rx="3.2"/><rect x="152" y="118" width="24" height="24" rx="3.2"/>
+          <rect x="180" y="118" width="24" height="24" rx="3.2"/><rect x="208" y="118" width="24" height="24" rx="3.2"/>
+        </g>
+        <rect class="fa-destello" data-t="0.75" x="6" y="112" width="232" height="36" rx="6" fill="none" stroke="#C4AEF2" stroke-width="3" opacity="0"/>
+        <text x="12" y="170" fill="#C4AEF2" font-size="15" font-weight="600">lee toda la pregunta de una vez</text>
+        <text x="12" y="189" fill="#6F6283" font-size="13">lo limita el cómputo</text>
+
+        <!-- DECODE: un token tras otro, una flecha nueva por cada token -->
+        <g fill="#1F1630">
+          <rect x="262" y="236" width="24" height="24" rx="3.2"/><rect x="294" y="236" width="24" height="24" rx="3.2"/>
+          <rect x="326" y="236" width="24" height="24" rx="3.2"/><rect x="358" y="236" width="24" height="24" rx="3.2"/>
+          <rect x="390" y="236" width="24" height="24" rx="3.2"/><rect x="422" y="236" width="24" height="24" rx="3.2"/>
+          <rect x="454" y="236" width="24" height="24" rx="3.2"/><rect x="486" y="236" width="24" height="24" rx="3.2"/>
+        </g>
+        <g stroke="#F97316" stroke-width="2" fill="#F97316">
+          <line class="fa-flecha" data-t="1.30" x1="274" y1="54" x2="274" y2="228" marker-end="url(#pt-dec)"/>
+          <rect class="fa-dec"    data-t="1.55" x="262" y="236" width="24" height="24" rx="3.2" stroke="none"/>
+          <line class="fa-flecha" data-t="1.80" x1="306" y1="54" x2="306" y2="228" marker-end="url(#pt-dec)"/>
+          <rect class="fa-dec"    data-t="2.05" x="294" y="236" width="24" height="24" rx="3.2" stroke="none"/>
+          <line class="fa-flecha" data-t="2.30" x1="338" y1="54" x2="338" y2="228" marker-end="url(#pt-dec)"/>
+          <rect class="fa-dec"    data-t="2.55" x="326" y="236" width="24" height="24" rx="3.2" stroke="none"/>
+          <line class="fa-flecha" data-t="2.80" x1="370" y1="54" x2="370" y2="228" marker-end="url(#pt-dec)"/>
+          <rect class="fa-dec"    data-t="3.05" x="358" y="236" width="24" height="24" rx="3.2" stroke="none"/>
+          <line class="fa-flecha" data-t="3.30" x1="402" y1="54" x2="402" y2="228" marker-end="url(#pt-dec)"/>
+          <rect class="fa-dec"    data-t="3.55" x="390" y="236" width="24" height="24" rx="3.2" stroke="none"/>
+          <line class="fa-flecha" data-t="3.80" x1="434" y1="54" x2="434" y2="228" marker-end="url(#pt-dec)"/>
+          <rect class="fa-dec"    data-t="4.05" x="422" y="236" width="24" height="24" rx="3.2" stroke="none"/>
+          <line class="fa-flecha" data-t="4.30" x1="466" y1="54" x2="466" y2="228" marker-end="url(#pt-dec)"/>
+          <rect class="fa-dec"    data-t="4.55" x="454" y="236" width="24" height="24" rx="3.2" stroke="none"/>
+          <line class="fa-flecha" data-t="4.80" x1="498" y1="54" x2="498" y2="228" marker-end="url(#pt-dec)"/>
+          <rect class="fa-dec"    data-t="5.05" x="486" y="236" width="24" height="24" rx="3.2" stroke="none"/>
+        </g>
+        <text x="528" y="288" text-anchor="end" fill="#F97316" font-size="15" font-weight="600">escribe la respuesta token a token</text>
+        <text x="528" y="307" text-anchor="end" fill="#6F6283" font-size="13">lo limita la memoria</text>
+      </svg>
+    </div>
 
     <div class="mt-10 x-grid3 escalona">
       <div class="card p-5">
@@ -213,7 +288,12 @@
         </g>
         <rect x="0" y="48" width="1000" height="38" rx="6" fill="#1F1630"/>
         <rect class="esq-crece" style="--d:.12s" x="0" y="48" width="296" height="38" rx="6" fill="#8B6BD6"/>
-        <rect class="esq-crece" style="--d:.55s" x="300" y="48" width="128" height="38" rx="6" fill="#C4AEF2"/>
+        <!-- Prefill: los tokens de la pregunta aparecen juntos, como en el esquema de la portada -->
+        <g class="esq-sale" style="--d:.55s" fill="#C4AEF2">
+          <rect x="300" y="48" width="38" height="38" rx="5"/>
+          <rect x="345" y="48" width="38" height="38" rx="5"/>
+          <rect x="390" y="48" width="38" height="38" rx="5"/>
+        </g>
         <g fill="#F97316">
           <rect class="esq-sale" style="--d:.90s" x="432" y="48" width="38" height="38" rx="5"/>
           <rect class="esq-sale" style="--d:.97s" x="478" y="48" width="38" height="38" rx="5"/>
@@ -417,7 +497,9 @@
 <!-- ============ 7 · VARIAS PERSONAS A LA VEZ (opcional) ============ -->
 <section class="gut py-16 hairline" data-opcional>
   <div class="wrap">
-    <p class="tag text-dec mb-3">06 · Varias solicitudes a la vez · opcional</p>
+    <p class="tag text-dec mb-3">06 · Varias solicitudes a la vez</p>
+    <!-- Notas del orador (no se muestran en pantalla) -->
+    <aside class="notas" hidden>Lámina opcional: se puede saltar con la tecla O si falta tiempo.</aside>
     <h2 class="font-dis font-bold text-[clamp(24px,3.6vw,38px)] leading-tight max-w-4xl">
       Con varias solicitudes a la vez, el caso típico sube poco y el peor caso se dispara
     </h2>
@@ -573,8 +655,11 @@
 <!-- ============ 11 · CIERRE ============ -->
 <section class="gut py-16 hairline pb-24">
   <div class="wrap">
-    <p class="tag text-dec mb-5">10 · En una frase</p>
-    <p class="font-dis font-bold x-cierre">
+    <p class="tag text-dec mb-3">10 · En una frase</p>
+    <h2 class="font-dis font-bold text-[clamp(24px,3.6vw,38px)] leading-tight max-w-4xl">
+      La respuesta a la pregunta
+    </h2>
+    <p class="mt-5 font-dis font-bold x-cierre">
       En esta A100, <span class="text-pre">procesar la pregunta rinde más cuanto más larga es</span>;
       <span class="text-dec">generar la respuesta ya va cerca del límite de memoria de la tarjeta</span>.
       Y la mayor parte de la espera hasta la primera respuesta fue el modelo cargándose.
@@ -587,7 +672,7 @@
       <p class="mt-4 text-mut">José Andrés Ureta Granda · Tutor: Ing. Andrés Xavier Rubio Proaño · Universidad Indoamérica</p>
     </div>
     <p class="mt-6 text-xs text-tenue leading-relaxed max-w-4xl">
-      Fuente: elaboración propia a partir de <code class="font-mono">datos_graficas.json</code>, generado el <span id="generado"></span>.
+      Fuente: elaboración propia a partir de <code class="font-mono">datos_graficas.json</code><span id="frase-generado">, generado el <span id="generado">20 de noviembre de 2026</span></span>.
       Las mediciones se leen de ese archivo. El techo de la tarjeta (10,56 ms; 200,6 FLOP/byte) es un cálculo, no una medición.
     </p>
   </div>
@@ -1270,7 +1355,13 @@ const DATOS = {
 };
 const F = DATOS.figuras;
 document.getElementById('raiz').classList.remove('nojs');
-document.getElementById('generado').textContent = new Date(DATOS.generado).toLocaleDateString('es-EC',{day:'numeric',month:'long',year:'numeric'});
+// Fecha de generación leída del campo "generado" del JSON (el HTML trae la misma fecha escrita por si no corre el JS).
+// Si el campo falta o no es una fecha válida, se quita la frase entera en vez de dejar el hueco.
+(() => {
+  const f = DATOS.generado ? new Date(DATOS.generado) : null;
+  if (f && !isNaN(f)) document.getElementById('generado').textContent = f.toLocaleDateString('es-EC',{day:'numeric',month:'long',year:'numeric'});
+  else document.getElementById('frase-generado').remove();
+})();
 
 const C = { pre:'#C4AEF2', preo:'#8B6BD6', dec:'#F97316', deco:'#C2560B', mut:'#A294B5', tenue:'#6F6283', linea:'#2E2340', mal:'#F0453B', bien:'#4ADE80', texto:'#F3EFF8', fondo:'#171021' };
 const tip = document.getElementById('tip');
@@ -1933,6 +2024,32 @@ const DECK = (() => {
   }, { passive:true });
 
   return { LAM, ir, sig, ant, encaja, get actual(){ return I; }, get paso(){ return P; }, get corto(){ return CORTO; } };
+})();
+
+/* ---------- esquema de la portada ----------
+   Bucle de 7 s: 6 s de animación y 1 s de pausa. Cada pieza se enciende en su instante data-t (s)
+   y todas se apagan juntas al final, así cada repetición arranca limpia.
+   Con movimiento reducido no se anima: queda el estado final, con las ocho flechas del decode. */
+(() => {
+  const svg = $('esq-portada');
+  if (!svg || RM || typeof svg.animate !== 'function') return;
+  const CICLO = 7000, APAGA = 5.7, FIN = 6.0;
+  const o = (s) => s * 1000 / CICLO;
+  svg.querySelectorAll('[data-t]').forEach((el) => {
+    const t = +el.dataset.t;
+    let k;
+    if (el.classList.contains('fa-destello'))
+      k = [{ offset:0, opacity:0 }, { offset:o(t), opacity:0 }, { offset:o(t + .08), opacity:.9 }, { offset:o(t + .7), opacity:0 }, { offset:1, opacity:0 }];
+    else if (el.classList.contains('fa-flecha'))
+      k = [{ offset:0, opacity:1, transform:'scaleY(0)' }, { offset:o(t), opacity:1, transform:'scaleY(0)' },
+           { offset:o(t + .25), opacity:1, transform:'scaleY(1)' }, { offset:o(APAGA), opacity:1, transform:'scaleY(1)' },
+           { offset:o(FIN), opacity:0, transform:'scaleY(1)' }, { offset:o(FIN) + .001, opacity:0, transform:'scaleY(0)' },
+           { offset:1, opacity:1, transform:'scaleY(0)' }];
+    else
+      k = [{ offset:0, opacity:0 }, { offset:o(t), opacity:0 }, { offset:o(t + .12), opacity:1 },
+           { offset:o(APAGA), opacity:1 }, { offset:o(FIN), opacity:0 }, { offset:1, opacity:0 }];
+    el.animate(k, { duration:CICLO, iterations:Infinity, easing:'linear' });
+  });
 })();
 
 rellena();
