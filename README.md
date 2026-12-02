@@ -1,6 +1,6 @@
 # Una tarjeta gráfica, dos trabajos distintos
 
-Presentación de defensa del trabajo de titulación **«Modelado experimental de las fases prefill y decode de Qwen3-8B y Qwen3-14B en NVIDIA A100-SXM4-40GB mediante vLLM»**.
+Presentación de defensa del trabajo de fin de grado **«Modelado experimental de las fases prefill y decode de Qwen3 sobre una NVIDIA A100-SXM4-40GB»**.
 
 - **Autor:** José Andrés Ureta Granda
 - **Tutor:** Ing. Andrés Xavier Rubio Proaño
@@ -17,20 +17,18 @@ El trabajo mide cuánto tarda un modelo de lenguaje en procesar una pregunta (*p
 
 | Tecla | Acción |
 | --- | --- |
-| `→` `Espacio` `Intro` `AvPág` | Siguiente paso; agotados los pasos, siguiente diapositiva |
-| `←` `Retroceso` `RePág` | Paso anterior |
-| `↓` / `↑` | Diapositiva entera siguiente / anterior (llega completa, para responder preguntas) |
-| `Inicio` / `Fin` | Primera / última diapositiva |
-| `N` | Notas del orador en una ventana aparte |
+| `→` `↓` `Espacio` `Intro` `AvPág` | Siguiente paso o lámina |
+| `←` `↑` `Retroceso` `RePág` | Paso o lámina anterior |
+| `Inicio` / `Fin` | Primera / última lámina |
 | `F` | Pantalla completa |
-| `O` | Omitir la diapositiva opcional (06, concurrencia) para la versión de 10 minutos |
+| `O` | Omitir la lámina opcional (07, concurrencia) para la versión de 10 minutos |
 
-Cada diapositiva se revela en 2 a 4 pasos (`data-beat`); nada se mueve sin una pulsación. También funciona con clicker y deslizando en pantallas táctiles. `#n` en la URL abre la diapositiva `n`; `?corto` abre en modo corto. Con la preferencia del sistema «reducir movimiento», los pasos se mantienen y solo desaparecen las transiciones.
+También funciona con clicker y deslizando en pantallas táctiles. `#n` en la URL abre la lámina `n`; `?corto` abre en modo corto. Con la preferencia del sistema «reducir movimiento», todo se muestra sin animaciones.
 
-## Contenido (11 diapositivas, unos 15 minutos)
+## Contenido (11 láminas, unos 15 minutos)
 
 1. Portada
-2. La pregunta: carga, lectura (prefill) y generación (decode)
+2. La pregunta: carga, lectura (prefill), generación (decode), TTFT y TPOT
 3. Qué hice: entorno, instrumentación y mapa de modelos y programas
 4. Dos comportamientos: la lectura mejora con preguntas largas; la generación casi no cambia
 5. Lo que ve quien pregunta: la carga del modelo es entre el 67 % y el 94 % del TTFT
@@ -38,8 +36,8 @@ Cada diapositiva se revela en 2 a 4 pasos (`data-beat`); nada se mueve sin una p
 7. Varias solicitudes a la vez (opcional)
 8. El límite de la tarjeta: gráfico de techo (roofline) y Qwen3-8B
 9. El laboratorio real: arranques de vLLM y ocupación del nodo
-10. Qué puedo afirmar (tres afirmaciones con su medición) y qué queda fuera de lo demostrado
-11. En una frase
+10. Qué puedo afirmar y qué queda fuera de lo demostrado
+11. Cierre y preguntas
 
 ## Datos
 
